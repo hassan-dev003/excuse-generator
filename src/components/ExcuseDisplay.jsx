@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import confetti from 'canvas-confetti';
 import COPY, { getRoundCopy } from '../data/COPY';
 
 const TIRED_SPRING = { type: 'spring', stiffness: 40, damping: 20 };
 
-// Per-round visual decay config
 const ROUND_STYLES = [
     { rotate: 0, y: 0, borderOpacity: 1, borderStyle: 'dashed', fontSize: 0.95, commentSize: 0.76, watermark: 0 },
     { rotate: 0.5, y: 0, borderOpacity: 0.85, borderStyle: 'dashed', fontSize: 0.95, commentSize: 0.74, watermark: 0 },
@@ -18,14 +18,27 @@ function getDecay(round) {
     return ROUND_STYLES[Math.min(round, ROUND_STYLES.length - 1)];
 }
 
+// One sad confetti piece
+function sadConfetti() {
+    confetti({
+        particleCount: 1,
+        spread: 15,
+        startVelocity: 12,
+        gravity: 0.4,
+        ticks: 120,
+        colors: ['#7d7868'],
+        scalar: 0.8,
+        origin: { x: 0.5, y: 0.7 },
+        disableForReducedMotion: true,
+    });
+}
+
 function CopyButton({ text, round }) {
     const [copied, setCopied] = useState(false);
 
     const handleCopy = async () => {
         try {
             await navigator.clipboard.writeText(text);
-            setCopied(true);
-            setTimeout(() => setCopied(false), 2000);
         } catch {
             const ta = document.createElement('textarea');
             ta.value = text;
@@ -33,9 +46,10 @@ function CopyButton({ text, round }) {
             ta.select();
             document.execCommand('copy');
             document.body.removeChild(ta);
-            setCopied(true);
-            setTimeout(() => setCopied(false), 2000);
         }
+        setCopied(true);
+        sadConfetti();
+        setTimeout(() => setCopied(false), 2500);
     };
 
     const copiedText = round >= 5

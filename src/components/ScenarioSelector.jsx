@@ -2,13 +2,12 @@ import { useState } from 'react';
 import { SCENARIOS } from '../data/roundMeta';
 import COPY from '../data/COPY';
 
-// Variant classes per card index — breaks the uniform grid on purpose
 const CARD_VARIANTS = [
-    '',                                         // normal
-    'quick-pick-card--tall',                    // slightly taller
-    'quick-pick-card--old',                     // looks older, dashed border
-    'quick-pick-card--compact nudge-right',     // smaller, nudged
-    'quick-pick-card--new',                     // "new" badge
+    '',
+    'quick-pick-card--tall',
+    'quick-pick-card--old',
+    'quick-pick-card--compact nudge-right',
+    'quick-pick-card--new',
 ];
 
 export default function ScenarioSelector({
@@ -20,7 +19,7 @@ export default function ScenarioSelector({
     const [customText, setCustomText] = useState('');
 
     const charCount = customText.length;
-    const isOverLimit = charCount >= 150;
+    const hasSelection = selectedScenario !== null;
 
     const handleCustomSubmit = () => {
         if (customText.trim() && !disabled) {
@@ -35,24 +34,36 @@ export default function ScenarioSelector({
         }
     };
 
+    // Counter text logic: hidden until 100, counts down to 150, then stops
+    const getCounterText = () => {
+        if (charCount < 100) return '';
+        if (charCount >= 150) return COPY.inputLimitReached;
+        return `${150 - charCount} left`;
+    };
+
     return (
         <div className="scenario-section" id="scenario-selector">
             <p className="scenario-section__label nudge-left">pick your crisis</p>
 
             <div className="quick-picks">
-                {SCENARIOS.map((s, i) => (
-                    <button
-                        key={s.id}
-                        id={`scenario-${s.id}`}
-                        className={`quick-pick-card ${CARD_VARIANTS[i] || ''} ${selectedScenario === s.id ? 'quick-pick-card--active' : ''
-                            }`}
-                        onClick={() => onSelectScenario(s)}
-                        disabled={disabled}
-                    >
-                        <span className="quick-pick-card__emoji">{s.emoji}</span>
-                        {s.label}
-                    </button>
-                ))}
+                {SCENARIOS.map((s, i) => {
+                    const isActive = selectedScenario === s.id;
+                    const isDimmed = hasSelection && !isActive;
+
+                    return (
+                        <button
+                            key={s.id}
+                            id={`scenario-${s.id}`}
+                            className={`quick-pick-card ${CARD_VARIANTS[i] || ''} ${isActive ? 'quick-pick-card--active' : ''
+                                } ${isDimmed ? 'quick-pick-card--dimmed' : ''}`}
+                            onClick={() => onSelectScenario(s)}
+                            disabled={disabled}
+                        >
+                            <span className="quick-pick-card__emoji">{s.emoji}</span>
+                            {s.label}
+                        </button>
+                    );
+                })}
             </div>
 
             <div className="custom-input-section">
@@ -68,20 +79,20 @@ export default function ScenarioSelector({
                         className="custom-input"
                         placeholder={COPY.inputPlaceholder}
                         value={customText}
-                        onChange={(e) => setCustomText(e.target.value)}
+                        onChange={(e) => {
+                            if (e.target.value.length <= 150) {
+                                setCustomText(e.target.value);
+                            }
+                        }}
                         onKeyDown={handleKeyDown}
-                        maxLength={300}
+                        maxLength={150}
                         disabled={disabled}
                     />
                     <div className="custom-input-footer">
                         <span
-                            className={`char-counter ${isOverLimit ? 'char-counter--warn' : ''}`}
+                            className={`char-counter ${charCount >= 150 ? 'char-counter--warn' : ''}`}
                         >
-                            {charCount > 0
-                                ? isOverLimit
-                                    ? COPY.inputLimitReached
-                                    : `${charCount}/300`
-                                : ''}
+                            {getCounterText()}
                         </span>
                         <button
                             className="custom-submit-btn"
