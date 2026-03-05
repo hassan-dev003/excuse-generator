@@ -89,52 +89,120 @@ body::after {
 }
 
 /* Intentional misalignments */
-.nudge-left { margin-left: -3px; }
-.nudge-right { margin-left: 5px; }
-.nudge-down { margin-top: 2px; }
+.nudge-left {
+  margin-left: -3px;
+}
+
+.nudge-right {
+  margin-left: 5px;
+}
+
+.nudge-down {
+  margin-top: 2px;
+}
 
 /* ========== Animations ========== */
 
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes wobble {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(-1.5deg); }
-  75% { transform: rotate(1.2deg); }
+
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(-1.5deg);
+  }
+
+  75% {
+    transform: rotate(1.2deg);
+  }
 }
 
 @keyframes slideUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
 }
 
 @keyframes bannerSlide {
-  from { transform: translateY(100%); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
-.animate-fade-in-up { animation: fadeInUp 0.5s ease-out both; }
-.animate-fade-in { animation: fadeIn 0.4s ease-out both; }
-.animate-slide-up { animation: slideUp 0.5s ease-out both; }
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out both;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s ease-out both;
+}
 
 /* ========== Scrollbar ========== */
 
-::-webkit-scrollbar { width: 5px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}
 
 /* ========== Base Resets ========== */
 
@@ -147,7 +215,8 @@ button {
   font-size: inherit;
 }
 
-input, textarea {
+input,
+textarea {
   font-family: inherit;
   font-size: inherit;
 }
@@ -290,7 +359,10 @@ input, textarea {
   opacity: 0.75;
   font-size: 0.78rem;
 }
-.quick-pick-card--old:hover { opacity: 1; }
+
+.quick-pick-card--old:hover {
+  opacity: 1;
+}
 
 /* "New" card — slightly different, has a tag */
 .quick-pick-card--new {
@@ -299,6 +371,7 @@ input, textarea {
   border-style: solid;
   position: relative;
 }
+
 .quick-pick-card--new::after {
   content: 'new';
   position: absolute;
@@ -321,6 +394,7 @@ input, textarea {
   padding-top: 16px;
   padding-bottom: 16px;
 }
+
 .quick-pick-card--compact {
   padding: 10px 12px;
   font-size: 0.76rem;
@@ -433,7 +507,6 @@ input, textarea {
 
 .excuse-section {
   margin: 8px 0 36px;
-  animation: slideUp 0.45s ease-out both;
 }
 
 /* Old paper card — dashed border, noise texture feel */
@@ -444,7 +517,6 @@ input, textarea {
   padding: 24px 22px;
   position: relative;
   overflow: hidden;
-  transition: all 0.3s ease;
 }
 
 /* Subtle inner noise on the card */
@@ -478,23 +550,22 @@ input, textarea {
   position: relative;
 }
 
-/* Round-based degradation on the card */
-.excuse-card--round-3 {
-  transform: rotate(0.4deg);
-  border-color: var(--border-old);
-}
-
-.excuse-card--round-4 {
-  transform: rotate(1deg);
-  border-color: var(--border-old);
-  opacity: 0.9;
-}
-
-.excuse-card--round-5 {
-  transform: rotate(2deg);
-  border-style: dotted;
-  border-color: var(--border-old);
-  opacity: 0.8;
+/* "we tried" watermark — positioned behind excuse text */
+.excuse-card__watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  font-family: var(--font-heading);
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  pointer-events: none;
+  white-space: nowrap;
+  user-select: none;
+  z-index: 0;
+  letter-spacing: 2px;
+  text-transform: lowercase;
 }
 
 .app-comment {
@@ -586,8 +657,21 @@ input, textarea {
   animation: pulse 1.4s ease-in-out infinite;
 }
 
-.loading__dot:nth-child(2) { animation-delay: 0.2s; }
-.loading__dot:nth-child(3) { animation-delay: 0.4s; }
+.loading__dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loading__dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Round 5+: single sad dot */
+.loading__dot--solo {
+  width: 7px;
+  height: 7px;
+  opacity: 0.35;
+  animation: pulse 2.2s ease-in-out infinite;
+}
 
 .loading__text {
   font-family: var(--font-body);
