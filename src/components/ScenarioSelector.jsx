@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { SCENARIOS } from '../data/roundMeta';
+import COPY from '../data/COPY';
 
 // Variant classes per card index — breaks the uniform grid on purpose
 const CARD_VARIANTS = [
@@ -65,7 +66,7 @@ export default function ScenarioSelector({
                     <textarea
                         id="custom-input"
                         className="custom-input"
-                        placeholder="explain your situation… briefly please"
+                        placeholder={COPY.inputPlaceholder}
                         value={customText}
                         onChange={(e) => setCustomText(e.target.value)}
                         onKeyDown={handleKeyDown}
@@ -74,12 +75,11 @@ export default function ScenarioSelector({
                     />
                     <div className="custom-input-footer">
                         <span
-                            className={`char-counter ${isOverLimit ? 'char-counter--warn' : ''
-                                }`}
+                            className={`char-counter ${isOverLimit ? 'char-counter--warn' : ''}`}
                         >
                             {charCount > 0
                                 ? isOverLimit
-                                    ? "that's enough detail"
+                                    ? COPY.inputLimitReached
                                     : `${charCount}/300`
                                 : ''}
                         </span>
@@ -89,7 +89,7 @@ export default function ScenarioSelector({
                             disabled={!customText.trim() || disabled}
                             id="custom-submit-btn"
                         >
-                            generate
+                            {COPY.generateButton}
                         </button>
                     </div>
                 </div>

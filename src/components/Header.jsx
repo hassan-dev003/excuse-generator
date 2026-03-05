@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
-import { TAGLINES } from '../data/roundMeta';
+import COPY from '../data/COPY';
 
 export default function Header() {
     const tagline = useMemo(
-        () => TAGLINES[Math.floor(Math.random() * TAGLINES.length)],
+        () => COPY.taglines[Math.floor(Math.random() * COPY.taglines.length)],
         []
     );
 
@@ -11,9 +11,9 @@ export default function Header() {
         <header className="header">
             <div className="header__logo-row nudge-left">
                 <span className="header__icon">🫠</span>
-                <h1 className="header__title">excuse generator</h1>
+                <h1 className="header__title">{COPY.appName}</h1>
                 <span className="header__tooltip">
-                    we had a better logo but it's complicated
+                    {COPY.logoTooltip}
                 </span>
             </div>
             <p className="header__tagline">{tagline}</p>

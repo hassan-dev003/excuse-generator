@@ -6,6 +6,7 @@ import ExcuseDisplay from './components/ExcuseDisplay';
 import RegenerateButton from './components/RegenerateButton';
 import Footer from './components/Footer';
 import { generateExcuse } from './api/generateExcuse';
+import COPY from './data/COPY';
 
 export default function App() {
   const [selectedScenario, setSelectedScenario] = useState(null);
@@ -27,7 +28,14 @@ export default function App() {
         });
         setCurrentExcuse(excuse);
       } catch (err) {
-        setError(err.message || 'something broke. which is on brand honestly');
+        const msg = err.message || '';
+        if (msg.includes('429') || msg.toLowerCase().includes('rate')) {
+          setError(COPY.errors.rateLimited);
+        } else if (msg.toLowerCase().includes('key') || msg.includes('401')) {
+          setError(COPY.errors.invalidKey);
+        } else {
+          setError(COPY.errors.apiFailed);
+        }
       } finally {
         setIsLoading(false);
       }
@@ -73,8 +81,8 @@ export default function App() {
       <div className="container">
         <Header />
 
-        <div className="beta-banner skew-2">
-          🚧 some features are temporarily unavailable
+        <div className="beta-banner">
+          {COPY.betaBanner}
         </div>
 
         <ScenarioSelector
@@ -89,7 +97,7 @@ export default function App() {
             className="app-comment animate-fade-in"
             style={{ marginBottom: 16 }}
           >
-            ok reading this… give us a second
+            {COPY.customLoadingMessage}
           </p>
         )}
 
@@ -100,7 +108,7 @@ export default function App() {
           >
             <p
               className="excuse-card__disclaimer"
-              style={{ color: 'var(--accent-wrong)', fontSize: '0.85rem' }}
+              style={{ color: 'var(--error)', fontSize: '0.85rem' }}
             >
               {error}
             </p>

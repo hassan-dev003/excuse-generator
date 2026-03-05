@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import COPY from '../data/COPY';
 
 export default function CookieBanner() {
     const [dismissed, setDismissed] = useState(true);
@@ -19,13 +20,13 @@ export default function CookieBanner() {
 
     return (
         <div className="cookie-banner" id="cookie-banner">
-            <span className="cookie-banner__text">we use cookies or whatever</span>
+            <span className="cookie-banner__text">{COPY.cookieBanner}</span>
             <button
                 className="cookie-banner__btn"
                 onClick={handleDismiss}
                 id="cookie-dismiss-btn"
             >
-                ok fine
+                {COPY.cookieButton}
             </button>
         </div>
     );
