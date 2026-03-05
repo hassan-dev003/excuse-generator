@@ -1,6 +1,15 @@
 import { useState } from 'react';
 import { SCENARIOS } from '../data/roundMeta';
 
+// Variant classes per card index — breaks the uniform grid on purpose
+const CARD_VARIANTS = [
+    '',                                         // normal
+    'quick-pick-card--tall',                    // slightly taller
+    'quick-pick-card--old',                     // looks older, dashed border
+    'quick-pick-card--compact nudge-right',     // smaller, nudged
+    'quick-pick-card--new',                     // "new" badge
+];
+
 export default function ScenarioSelector({
     selectedScenario,
     onSelectScenario,
@@ -27,14 +36,14 @@ export default function ScenarioSelector({
 
     return (
         <div className="scenario-section" id="scenario-selector">
-            <p className="scenario-section__label skew-2">pick your crisis</p>
+            <p className="scenario-section__label nudge-left">pick your crisis</p>
 
             <div className="quick-picks">
-                {SCENARIOS.map((s) => (
+                {SCENARIOS.map((s, i) => (
                     <button
                         key={s.id}
                         id={`scenario-${s.id}`}
-                        className={`quick-pick-card ${selectedScenario === s.id ? 'quick-pick-card--active' : ''
+                        className={`quick-pick-card ${CARD_VARIANTS[i] || ''} ${selectedScenario === s.id ? 'quick-pick-card--active' : ''
                             }`}
                         onClick={() => onSelectScenario(s)}
                         disabled={disabled}

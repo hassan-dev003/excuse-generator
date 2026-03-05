@@ -8,7 +8,6 @@ import Footer from './components/Footer';
 import { generateExcuse } from './api/generateExcuse';
 
 export default function App() {
-  const [apiKey, setApiKey] = useState('');
   const [selectedScenario, setSelectedScenario] = useState(null);
   const [currentPrompt, setCurrentPrompt] = useState('');
   const [currentExcuse, setCurrentExcuse] = useState('');
@@ -19,17 +18,12 @@ export default function App() {
 
   const fetchExcuse = useCallback(
     async (prompt, currentRound) => {
-      if (!apiKey.trim()) {
-        setError("you're gonna need an API key for this");
-        return;
-      }
       setIsLoading(true);
       setError('');
       try {
         const excuse = await generateExcuse({
           scenario: prompt,
           round: currentRound,
-          apiKey: apiKey.trim(),
         });
         setCurrentExcuse(excuse);
       } catch (err) {
@@ -38,7 +32,7 @@ export default function App() {
         setIsLoading(false);
       }
     },
-    [apiKey]
+    []
   );
 
   const handleSelectScenario = useCallback(
@@ -83,27 +77,6 @@ export default function App() {
           🚧 some features are temporarily unavailable
         </div>
 
-        <div className="api-key-section">
-          <div className="api-key-wrapper">
-            <input
-              id="api-key-input"
-              type="password"
-              className="api-key-input"
-              placeholder="paste your anthropic API key here..."
-              value={apiKey}
-              onChange={(e) => setApiKey(e.target.value)}
-            />
-          </div>
-          <p
-            className={`api-key-status ${apiKey.trim() ? 'api-key-status--set' : ''
-              }`}
-          >
-            {apiKey.trim()
-              ? '✓ key loaded — stored in memory only, we promise'
-              : 'required to generate excuses. we won\'t save it.'}
-          </p>
-        </div>
-
         <ScenarioSelector
           selectedScenario={selectedScenario}
           onSelectScenario={handleSelectScenario}
@@ -123,7 +96,7 @@ export default function App() {
         {error && (
           <div
             className="excuse-section animate-fade-in"
-            style={{ textAlign: 'center' }}
+            style={{ textAlign: 'left' }}
           >
             <p
               className="excuse-card__disclaimer"

@@ -9,7 +9,7 @@ export default function Header() {
 
     return (
         <header className="header">
-            <div className="header__logo-row skew-1">
+            <div className="header__logo-row nudge-left">
                 <span className="header__icon">🫠</span>
                 <h1 className="header__title">excuse generator</h1>
                 <span className="header__tooltip">

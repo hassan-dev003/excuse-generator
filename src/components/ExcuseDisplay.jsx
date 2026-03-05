@@ -36,6 +36,12 @@ function CopyButton({ text }) {
 export default function ExcuseDisplay({ excuse, round, isLoading }) {
     const meta = ROUND_META[Math.min(round, ROUND_META.length - 1)];
 
+    // Round-based visual degradation class
+    const degradeClass =
+        round >= 5 ? 'excuse-card--round-5' :
+            round >= 4 ? 'excuse-card--round-4' :
+                round >= 3 ? 'excuse-card--round-3' : '';
+
     if (isLoading) {
         return (
             <div className="excuse-section">
@@ -55,7 +61,7 @@ export default function ExcuseDisplay({ excuse, round, isLoading }) {
 
     return (
         <div className="excuse-section animate-slide-up" id="excuse-display">
-            <div className="excuse-card skew-3">
+            <div className={`excuse-card ${degradeClass}`}>
                 <p className="excuse-card__text">{excuse}</p>
                 <p className="excuse-card__disclaimer">⚠️ {meta.disclaimer}</p>
             </div>
