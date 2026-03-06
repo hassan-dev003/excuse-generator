@@ -5,13 +5,25 @@ const SYSTEM_PROMPT = `You are an excuse generator. You generate excuses on beha
 who need to explain themselves. You return ONLY the excuse — no preamble, \
 no "here's your excuse", no quotation marks, no sign-off. \
 One paragraph. Maximum 3 sentences. \
-Never start with "I'm sorry" or "Unfortunately" — those are filler.`;
+Never start with "I'm sorry" or "Unfortunately" — those are filler.
+
+At attempt 3, 4, or 5 only, embed exactly 1-2 tracked changes in your \
+excuse using this exact syntax: ~~deleted~~ [replacement]
+A tracked change replaces one word or short phrase with another. \
+The replacement should always be slightly worse than what it replaces — \
+less confident, less specific, more desperate.
+Good examples:
+  ~~definitely~~ [probably]
+  ~~urgent family matter~~ [a thing]
+  ~~completely resolved~~ [mostly fine now]
+  ~~was not my fault~~ [was debatable]
+Never use this syntax at attempt 1, 2, or 6+.
+Never explain the tracked changes. Just embed them naturally in the sentence.`;
 
 function buildUserPrompt({ scenario, round, customInput }) {
     const attempt = round + 1;
     let prompt = '';
 
-    // Custom input gets personal context prepended
     if (customInput) {
         prompt += `The person's specific situation is: ${customInput}. Use this context to make the excuse feel personal.\n\n`;
     }
@@ -20,20 +32,19 @@ function buildUserPrompt({ scenario, round, customInput }) {
     prompt += `Attempt number: ${attempt} out of 6\n\n`;
 
     if (attempt <= 2) {
-        prompt += `Attempt 1-2: Write a genuinely solid, believable, and specific excuse. \
-It should sound like something a real person would actually say. \
-Real detail, real empathy-bait.`;
+        prompt += `Attempt 1-2: Write a genuinely solid, believable, specific excuse. \
+Real detail, real empathy-bait. No tracked changes.`;
     } else if (attempt <= 4) {
-        prompt += `Attempt 3-4: Write a mediocre excuse. It's trying but not very hard. \
-Slightly generic, one weird detail that doesn't quite land, \
-mildly desperate energy.`;
+        prompt += `Attempt 3-4: Write a mediocre excuse. Slightly generic, mildly desperate. \
+Embed exactly 1-2 tracked changes using ~~deleted~~ [replacement] syntax. \
+The changes should make the excuse visibly worse on closer inspection.`;
     } else if (attempt === 5) {
-        prompt += `Attempt 5: Write a bad excuse. It barely makes sense. \
-The logic is shaky. A 6 year old could poke holes in it.`;
+        prompt += `Attempt 5: Write a bad excuse. Shaky logic, barely holds together. \
+Embed exactly 2 tracked changes. Both replacements should be noticeably \
+weaker or more absurd than what they replace.`;
     } else {
-        prompt += `Attempt 6+: Write a terrible excuse. It is nonsensical, \
-gives up halfway through, possibly contradicts itself. \
-The person writing it has clearly lost the will.`;
+        prompt += `Attempt 6+: Write a terrible, barely-trying, nonsensical excuse. \
+No tracked changes — there's nothing left worth editing.`;
     }
 
     return prompt;
@@ -42,9 +53,9 @@ The person writing it has clearly lost the will.`;
 /**
  * Generate an excuse via Gemini API.
  * @param {Object} opts
- * @param {string} opts.scenario - The scenario description (quick-pick prompt or custom text)
+ * @param {string} opts.scenario - The scenario description
  * @param {number} opts.round - Zero-indexed round number
- * @param {string} [opts.customInput] - Optional custom user input for personal context
+ * @param {string} [opts.customInput] - Optional custom user input
  */
 export async function generateExcuse({ scenario, round, customInput }) {
     if (!API_KEY) {
@@ -68,7 +79,7 @@ export async function generateExcuse({ scenario, round, customInput }) {
                 },
             ],
             generationConfig: {
-                maxOutputTokens: 1024,
+                maxOutputTokens: 2048,
                 temperature: 0.9,
             },
         }),

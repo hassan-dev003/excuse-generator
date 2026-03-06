@@ -549,6 +549,15 @@ textarea {
   position: relative;
 }
 
+/* Margin scribbles — hand-drawn SVG on the left edge */
+.margin-scribbles {
+  position: absolute;
+  left: -38px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
 .excuse-display-row {
   display: flex;
   align-items: flex-start;
@@ -701,16 +710,16 @@ textarea {
 .copy-btn {
   padding: 5px 12px;
   background: transparent;
-  border: 1px solid var(--border);
+  border: 1px solid #ccc;
   border-radius: 1px;
   font-family: var(--font-mono);
   font-size: 10px;
-  color: var(--text-muted);
+  color: #555;
   transition: all var(--transition);
 }
 
 .copy-btn:hover {
-  border-color: var(--border-hover);
+  border-color: #999;
   color: var(--text-primary);
 }
 
@@ -720,20 +729,20 @@ textarea {
 }
 
 .regenerate-btn {
-  padding: 5px 14px;
-  background: transparent;
-  border: 1px solid var(--border);
+  padding: 5px 18px;
+  background: #2a2a2a;
+  border: 1px solid #2a2a2a;
   border-radius: 1px;
   font-family: var(--font-mono);
   font-size: 10px;
-  color: var(--text-muted);
+  color: #fafaf7;
   transition: all var(--transition);
   white-space: nowrap;
 }
 
 .regenerate-btn:hover {
-  border-color: var(--text-primary);
-  color: var(--text-primary);
+  background: #1a1a1a;
+  border-color: #1a1a1a;
 }
 
 .regenerate-btn:disabled {

@@ -1,4 +1,5 @@
 import { useState, useCallback } from 'react';
+import { motion } from 'framer-motion';
 import Header from './components/Header';
 import CookieBanner from './components/CookieBanner';
 import ScenarioSelector from './components/ScenarioSelector';
@@ -16,6 +17,8 @@ const LAST_EDITED = [
   'last edited god knows when',
   'last edited god knows when',
 ];
+
+const TIRED_SPRING = { type: 'spring', stiffness: 40, damping: 20 };
 
 export default function App() {
   const [selectedScenario, setSelectedScenario] = useState(null);
@@ -91,19 +94,61 @@ export default function App() {
     round >= 4 ? 'last-edited--dim' :
       round >= 2 ? 'last-edited--warm' : '';
 
+  // Vignette intensity per round
+  const vignetteOpacity =
+    round >= 5 ? 0.14 :
+      round >= 4 ? 0.08 :
+        round >= 3 ? 0.05 : 0;
+
+  // Toolbar decay
+  const toolbarOpacity =
+    round >= 5 ? 0 :
+      round >= 4 ? 0.2 : 0.35;
+
+  const showFullToolbar = round < 4;
+
+  // Title decay
+  const titleOpacity = round >= 5 ? 0.5 : 1;
+
   return (
     <>
+      {/* Corner vignette overlay */}
+      <motion.div
+        style={{
+          position: 'fixed',
+          inset: 0,
+          pointerEvents: 'none',
+          zIndex: 9997,
+          background: `
+            radial-gradient(ellipse at top left, rgba(0,0,0,${vignetteOpacity}) 0%, transparent 50%),
+            radial-gradient(ellipse at top right, rgba(0,0,0,${vignetteOpacity}) 0%, transparent 50%),
+            radial-gradient(ellipse at bottom left, rgba(0,0,0,${vignetteOpacity * 0.7}) 0%, transparent 50%),
+            radial-gradient(ellipse at bottom right, rgba(0,0,0,${vignetteOpacity * 0.7}) 0%, transparent 50%)
+          `,
+        }}
+        animate={{ opacity: vignetteOpacity > 0 ? 1 : 0 }}
+        transition={{ duration: 1 }}
+      />
+
       <div className="doc-wrapper">
         {/* Fake toolbar */}
-        <div className="fake-toolbar">
+        <motion.div
+          className="fake-toolbar"
+          animate={{ opacity: toolbarOpacity }}
+          transition={TIRED_SPRING}
+        >
           <span>File</span>
-          <span>Edit</span>
-          <span>View</span>
-          <span className="fake-toolbar__sep" />
-          <span>Normal text</span>
-          <span className="fake-toolbar__sep" />
-          <span>Crimson Pro</span>
-        </div>
+          {showFullToolbar && (
+            <>
+              <span>Edit</span>
+              <span>View</span>
+              <span className="fake-toolbar__sep" />
+              <span>Normal text</span>
+              <span className="fake-toolbar__sep" />
+              <span>Crimson Pro</span>
+            </>
+          )}
+        </motion.div>
 
         {/* Last edited */}
         {(currentExcuse || isLoading) && (
@@ -112,7 +157,12 @@ export default function App() {
           </div>
         )}
 
-        <Header />
+        <motion.div
+          animate={{ opacity: titleOpacity }}
+          transition={TIRED_SPRING}
+        >
+          <Header />
+        </motion.div>
 
         <div className="beta-banner">
           {COPY.betaBanner}
@@ -127,7 +177,7 @@ export default function App() {
 
         {isCustom && isLoading && round === 0 && (
           <p
-            className="app-comment animate-fade-in"
+            className="animate-fade-in"
             style={{ marginBottom: 16, fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-muted)' }}
           >
             {COPY.customLoadingMessage}
