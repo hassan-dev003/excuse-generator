@@ -18,13 +18,14 @@ export default function App() {
   const [isCustom, setIsCustom] = useState(false);
 
   const fetchExcuse = useCallback(
-    async (prompt, currentRound) => {
+    async (prompt, currentRound, customInput) => {
       setIsLoading(true);
       setError('');
       try {
         const excuse = await generateExcuse({
           scenario: prompt,
           round: currentRound,
+          customInput,
         });
         setCurrentExcuse(excuse);
       } catch (err) {
@@ -62,7 +63,7 @@ export default function App() {
       setRound(0);
       setCurrentExcuse('');
       setIsCustom(true);
-      fetchExcuse(text, 0);
+      fetchExcuse(text, 0, text);
     },
     [fetchExcuse]
   );
@@ -71,8 +72,8 @@ export default function App() {
     const nextRound = round + 1;
     setRound(nextRound);
     setCurrentExcuse('');
-    fetchExcuse(currentPrompt, nextRound);
-  }, [round, currentPrompt, fetchExcuse]);
+    fetchExcuse(currentPrompt, nextRound, isCustom ? currentPrompt : undefined);
+  }, [round, currentPrompt, isCustom, fetchExcuse]);
 
   const hasExcuse = currentExcuse || isLoading;
 
