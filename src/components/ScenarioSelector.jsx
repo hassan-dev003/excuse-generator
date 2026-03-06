@@ -6,7 +6,7 @@ const CARD_VARIANTS = [
     '',
     'quick-pick-card--tall',
     'quick-pick-card--old',
-    'quick-pick-card--compact nudge-right',
+    'quick-pick-card--compact',
     'quick-pick-card--new',
 ];
 
@@ -34,7 +34,6 @@ export default function ScenarioSelector({
         }
     };
 
-    // Counter text logic: hidden until 100, counts down to 150, then stops
     const getCounterText = () => {
         if (charCount < 100) return '';
         if (charCount >= 150) return COPY.inputLimitReached;
@@ -43,7 +42,7 @@ export default function ScenarioSelector({
 
     return (
         <div className="scenario-section" id="scenario-selector">
-            <p className="scenario-section__label nudge-left">pick your crisis</p>
+            <p className="scenario-section__label">pick your crisis</p>
 
             <div className="quick-picks">
                 {SCENARIOS.map((s, i) => {

@@ -6,7 +6,16 @@ import ExcuseDisplay from './components/ExcuseDisplay';
 import RegenerateButton from './components/RegenerateButton';
 import Footer from './components/Footer';
 import { generateExcuse } from './api/generateExcuse';
-import COPY from './data/COPY';
+import COPY, { getRoundCopy } from './data/COPY';
+
+const LAST_EDITED = [
+  'last edited just now',
+  'last edited just now',
+  'last edited a while ago',
+  'last edited a while ago',
+  'last edited god knows when',
+  'last edited god knows when',
+];
 
 export default function App() {
   const [selectedScenario, setSelectedScenario] = useState(null);
@@ -77,9 +86,32 @@ export default function App() {
 
   const hasExcuse = currentExcuse || isLoading;
 
+  const lastEdited = getRoundCopy(LAST_EDITED, round);
+  const lastEditedClass =
+    round >= 4 ? 'last-edited--dim' :
+      round >= 2 ? 'last-edited--warm' : '';
+
   return (
     <>
-      <div className="container">
+      <div className="doc-wrapper">
+        {/* Fake toolbar */}
+        <div className="fake-toolbar">
+          <span>File</span>
+          <span>Edit</span>
+          <span>View</span>
+          <span className="fake-toolbar__sep" />
+          <span>Normal text</span>
+          <span className="fake-toolbar__sep" />
+          <span>Crimson Pro</span>
+        </div>
+
+        {/* Last edited */}
+        {(currentExcuse || isLoading) && (
+          <div className={`last-edited ${lastEditedClass}`}>
+            {lastEdited}
+          </div>
+        )}
+
         <Header />
 
         <div className="beta-banner">
@@ -96,21 +128,15 @@ export default function App() {
         {isCustom && isLoading && round === 0 && (
           <p
             className="app-comment animate-fade-in"
-            style={{ marginBottom: 16 }}
+            style={{ marginBottom: 16, fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-muted)' }}
           >
             {COPY.customLoadingMessage}
           </p>
         )}
 
         {error && (
-          <div
-            className="excuse-section animate-fade-in"
-            style={{ textAlign: 'left' }}
-          >
-            <p
-              className="excuse-card__disclaimer"
-              style={{ color: 'var(--error)', fontSize: '0.85rem' }}
-            >
+          <div className="excuse-section animate-fade-in">
+            <p style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--accent-danger)' }}>
               {error}
             </p>
           </div>

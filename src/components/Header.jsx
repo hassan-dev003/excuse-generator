@@ -11,18 +11,19 @@ export default function Header() {
 
     return (
         <header className="header">
-            <div className="header__logo-row nudge-left">
+            <p className="header__struck-title">excuse machine</p>
+            <h1 className="header__title">
+                excuse{' '}
                 <Tippy
                     content={COPY.logoTooltip}
                     delay={[600, 0]}
-                    placement="bottom-start"
+                    placement="bottom"
                     arrow={false}
                     className="tippy-plain"
                 >
-                    <span className="header__icon" tabIndex={0}>🫠</span>
+                    <span className="header__squiggly">generator</span>
                 </Tippy>
-                <h1 className="header__title">{COPY.appName}</h1>
-            </div>
+            </h1>
             <p className="header__tagline">{tagline}</p>
         </header>
     );

@@ -57,7 +57,7 @@ const COPY = {
         "okay so this is like… the third time. here.",
         "look we're doing our best here",
         "you're on your own honestly",
-        "…",
+        "maybe just tell the truth",
     ],
 
     // ──────────────────────────────────
