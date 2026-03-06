@@ -4,7 +4,7 @@ import COPY from '../data/COPY';
 export default function Footer() {
     return (
         <footer className="footer">
-            <p className="footer__version">{COPY.footer.version}</p>
+            <p className="footer__version"><b>{COPY.footer.version}</b></p>
             <Tippy
                 content={COPY.footer.disclaimerHover}
                 placement="top"

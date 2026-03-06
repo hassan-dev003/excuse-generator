@@ -11,7 +11,7 @@ export default function Header() {
 
     return (
         <header className="header">
-            <p className="header__struck-title">excuse machine</p>
+            <div className="header__struck-title">excuse machine</div>
             <h1 className="header__title">
                 excuse{' '}
                 <Tippy
@@ -24,6 +24,7 @@ export default function Header() {
                     <span className="header__squiggly">generator</span>
                 </Tippy>
             </h1>
+            <hr className="header__hr" />
             <p className="header__tagline">{tagline}</p>
         </header>
     );

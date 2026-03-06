@@ -2,13 +2,8 @@ import { useState } from 'react';
 import { SCENARIOS } from '../data/roundMeta';
 import COPY from '../data/COPY';
 
-const CARD_VARIANTS = [
-    '',
-    'quick-pick-card--tall',
-    'quick-pick-card--old',
-    'quick-pick-card--compact',
-    'quick-pick-card--new',
-];
+// "Missed a deadline" gets yellow — no explanation
+const YELLOW_ID = 'deadline';
 
 export default function ScenarioSelector({
     selectedScenario,
@@ -42,66 +37,67 @@ export default function ScenarioSelector({
 
     return (
         <div className="scenario-section" id="scenario-selector">
-            <p className="scenario-section__label">pick your crisis</p>
+            <p className="scenario-section__label">PICK YOUR CRISIS</p>
+            <hr className="scenario-section__hr" />
 
             <div className="quick-picks">
-                {SCENARIOS.map((s, i) => {
+                {SCENARIOS.map((s) => {
                     const isActive = selectedScenario === s.id;
                     const isDimmed = hasSelection && !isActive;
+                    const isYellow = s.id === YELLOW_ID;
+                    const isGhosted = s.id === 'ghosted';
 
                     return (
                         <button
                             key={s.id}
                             id={`scenario-${s.id}`}
-                            className={`quick-pick-card ${CARD_VARIANTS[i] || ''} ${isActive ? 'quick-pick-card--active' : ''
-                                } ${isDimmed ? 'quick-pick-card--dimmed' : ''}`}
+                            className={`quick-pick-card ${isActive ? 'quick-pick-card--active' : ''
+                                } ${isDimmed ? 'quick-pick-card--dimmed' : ''} ${isYellow ? 'quick-pick-card--yellow' : ''
+                                }`}
                             onClick={() => onSelectScenario(s)}
                             disabled={disabled}
                         >
                             <span className="quick-pick-card__emoji">{s.emoji}</span>
                             {s.label}
+                            {isGhosted && <span className="quick-pick-card__badge">NEW</span>}
                         </button>
                     );
                 })}
             </div>
 
-            <div className="custom-input-section">
-                <div className="custom-input-divider">
-                    <span className="custom-input-divider__line" />
-                    <span className="custom-input-divider__text">or</span>
-                    <span className="custom-input-divider__line" />
-                </div>
+            <div className="or-divider">
+                <hr className="or-divider__hr" />
+                <span className="or-divider__text">OR</span>
+                <hr className="or-divider__hr" />
+            </div>
 
-                <div className="custom-input-wrapper">
-                    <textarea
-                        id="custom-input"
-                        className="custom-input"
-                        placeholder={COPY.inputPlaceholder}
-                        value={customText}
-                        onChange={(e) => {
-                            if (e.target.value.length <= 150) {
-                                setCustomText(e.target.value);
-                            }
-                        }}
-                        onKeyDown={handleKeyDown}
-                        maxLength={150}
-                        disabled={disabled}
-                    />
-                    <div className="custom-input-footer">
-                        <span
-                            className={`char-counter ${charCount >= 150 ? 'char-counter--warn' : ''}`}
-                        >
-                            {getCounterText()}
-                        </span>
-                        <button
-                            className="custom-submit-btn"
-                            onClick={handleCustomSubmit}
-                            disabled={!customText.trim() || disabled}
-                            id="custom-submit-btn"
-                        >
-                            {COPY.generateButton}
-                        </button>
-                    </div>
+            <div className="custom-input-section">
+                <textarea
+                    id="custom-input"
+                    className="custom-input"
+                    placeholder={COPY.inputPlaceholder}
+                    value={customText}
+                    onChange={(e) => {
+                        if (e.target.value.length <= 150) {
+                            setCustomText(e.target.value);
+                        }
+                    }}
+                    onKeyDown={handleKeyDown}
+                    maxLength={150}
+                    disabled={disabled}
+                />
+                <div className="custom-input-footer">
+                    <span className={`char-counter ${charCount >= 150 ? 'char-counter--warn' : ''}`}>
+                        {getCounterText()}
+                    </span>
+                    <button
+                        className="custom-submit-btn"
+                        onClick={handleCustomSubmit}
+                        disabled={!customText.trim() || disabled}
+                        id="custom-submit-btn"
+                    >
+                        {COPY.generateButton}
+                    </button>
                 </div>
             </div>
         </div>

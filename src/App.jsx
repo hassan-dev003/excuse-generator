@@ -7,18 +7,7 @@ import ExcuseDisplay from './components/ExcuseDisplay';
 import RegenerateButton from './components/RegenerateButton';
 import Footer from './components/Footer';
 import { generateExcuse } from './api/generateExcuse';
-import COPY, { getRoundCopy } from './data/COPY';
-
-const LAST_EDITED = [
-  'last edited just now',
-  'last edited just now',
-  'last edited a while ago',
-  'last edited a while ago',
-  'last edited god knows when',
-  'last edited god knows when',
-];
-
-const TIRED_SPRING = { type: 'spring', stiffness: 40, damping: 20 };
+import COPY from './data/COPY';
 
 export default function App() {
   const [selectedScenario, setSelectedScenario] = useState(null);
@@ -89,83 +78,40 @@ export default function App() {
 
   const hasExcuse = currentExcuse || isLoading;
 
-  const lastEdited = getRoundCopy(LAST_EDITED, round);
-  const lastEditedClass =
-    round >= 4 ? 'last-edited--dim' :
-      round >= 2 ? 'last-edited--warm' : '';
-
-  // Vignette intensity per round
-  const vignetteOpacity =
-    round >= 5 ? 0.14 :
-      round >= 4 ? 0.08 :
-        round >= 3 ? 0.05 : 0;
-
-  // Toolbar decay
-  const toolbarOpacity =
-    round >= 5 ? 0 :
-      round >= 4 ? 0.2 : 0.35;
-
-  const showFullToolbar = round < 4;
-
-  // Title decay
-  const titleOpacity = round >= 5 ? 0.5 : 1;
+  // Corner vignette kept in code but permanently disabled
+  const vignetteOpacity = 0;
 
   return (
     <>
-      {/* Corner vignette overlay */}
+      {/* Vignette — kept but disabled */}
       <motion.div
         style={{
           position: 'fixed',
           inset: 0,
           pointerEvents: 'none',
           zIndex: 9997,
-          background: `
-            radial-gradient(ellipse at top left, rgba(0,0,0,${vignetteOpacity}) 0%, transparent 50%),
-            radial-gradient(ellipse at top right, rgba(0,0,0,${vignetteOpacity}) 0%, transparent 50%),
-            radial-gradient(ellipse at bottom left, rgba(0,0,0,${vignetteOpacity * 0.7}) 0%, transparent 50%),
-            radial-gradient(ellipse at bottom right, rgba(0,0,0,${vignetteOpacity * 0.7}) 0%, transparent 50%)
-          `,
+          background: 'none',
         }}
-        animate={{ opacity: vignetteOpacity > 0 ? 1 : 0 }}
-        transition={{ duration: 1 }}
+        animate={{ opacity: vignetteOpacity }}
+        transition={{ duration: 0 }}
       />
 
-      <div className="doc-wrapper">
-        {/* Fake toolbar */}
-        <motion.div
-          className="fake-toolbar"
-          animate={{ opacity: toolbarOpacity }}
-          transition={TIRED_SPRING}
-        >
-          <span>File</span>
-          {showFullToolbar && (
-            <>
-              <span>Edit</span>
-              <span>View</span>
-              <span className="fake-toolbar__sep" />
-              <span>Normal text</span>
-              <span className="fake-toolbar__sep" />
-              <span>Crimson Pro</span>
-            </>
-          )}
-        </motion.div>
+      {/* IE6 notice */}
+      <p className="ie6-notice">
+        This page is best viewed in Internet Explorer 6.7 at 800×600 resolution.
+      </p>
 
-        {/* Last edited */}
-        {(currentExcuse || isLoading) && (
-          <div className={`last-edited ${lastEditedClass}`}>
-            {lastEdited}
-          </div>
-        )}
+      <div className="content-frame">
+        {/* The intern's comment */}
+        <p className="html-comment">{'<!-- TODO: make this look better -->'}</p>
 
-        <motion.div
-          animate={{ opacity: titleOpacity }}
-          transition={TIRED_SPRING}
-        >
-          <Header />
-        </motion.div>
+        <Header />
 
-        <div className="beta-banner">
-          {COPY.betaBanner}
+        {/* Marquee banner */}
+        <div className="marquee-banner">
+          <span className="marquee-banner__inner">
+            EXCUSE GENERATOR IS LOADING PLEASE WAIT... excuse generator has loaded... EXCUSE GENERATOR IS LOADING PLEASE WAIT...
+          </span>
         </div>
 
         <ScenarioSelector
@@ -176,20 +122,15 @@ export default function App() {
         />
 
         {isCustom && isLoading && round === 0 && (
-          <p
-            className="animate-fade-in"
-            style={{ marginBottom: 16, fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--text-muted)' }}
-          >
+          <p style={{ fontFamily: "'Courier New', monospace", fontSize: 11, marginBottom: 8 }}>
             {COPY.customLoadingMessage}
           </p>
         )}
 
         {error && (
-          <div className="excuse-section animate-fade-in">
-            <p style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--accent-danger)' }}>
-              {error}
-            </p>
-          </div>
+          <p style={{ fontFamily: "'Courier New', monospace", fontSize: 11, color: 'red', marginBottom: 8 }}>
+            {error}
+          </p>
         )}
 
         <ExcuseDisplay
@@ -199,12 +140,21 @@ export default function App() {
         />
 
         {hasExcuse && !isLoading && (
-          <div className="excuse-actions animate-fade-in">
+          <div className="excuse-actions">
             <RegenerateButton
               round={round}
               onClick={handleRegenerate}
               disabled={isLoading}
             />
+          </div>
+        )}
+
+        {/* Round 4+ warning marquee */}
+        {round >= 3 && currentExcuse && (
+          <div className="marquee-banner marquee-banner--warning">
+            <span className="marquee-banner__inner">
+              THIS EXCUSE IS NOT GUARANTEED TO WORK. USE AT OWN RISK.
+            </span>
           </div>
         )}
       </div>
